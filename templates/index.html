@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CityGuardian-X</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container-fluid dashboard p-4">
+
+    <div class="topbar">
+        <div>
+            <h1>🚨 CITYGUARDIAN-X</h1>
+            <p>Autonomous Emergency Intelligence Command Center</p>
+        </div>
+
+        <div class="status-group">
+            <span class="status-pill"><span class="dot"></span> Weather API Online</span>
+            <span class="status-pill"><span class="dot"></span> Agent Network Active</span>
+            <span class="status-pill"><span class="dot"></span> Human Approval Enabled</span>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-3">
+        <div class="col-md-3"><div class="kpi"><span>🚨 ACTIVE ALERTS</span><h2 id="kpiAlerts">24</h2><p>Live emergency signals</p></div></div>
+        <div class="col-md-3"><div class="kpi"><span>🚑 UNITS READY</span><h2 id="kpiUnits">57</h2><p>Deployment pool</p></div></div>
+        <div class="col-md-3"><div class="kpi"><span>👥 CITIZENS PROTECTED</span><h2 id="kpiCitizens">1243</h2><p>Estimated coverage</p></div></div>
+        <div class="col-md-3"><div class="kpi"><span>⚡ RESPONSE BOOST</span><h2 id="kpiBoost">73%</h2><p>Faster decisions</p></div></div>
+    </div>
+
+    <div class="mission-strip mt-4">
+        <strong>LIVE MISSION STATUS:</strong>
+        Real-time emergency monitoring using live weather intelligence, predictive agents, and human approval.
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-lg-6">
+            <div class="panel gauge-panel">
+                <h3>🚨 Emergency Severity Gauge</h3>
+                <div class="gauge">
+                    <div id="severityValue">78%</div>
+                </div>
+                <p id="severityLabel" class="severity-label">ELEVATED RISK</p>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="panel confidence-panel">
+                <h3>🧠 AI Confidence Meter</h3>
+                <h1 id="confidenceValue">91%</h1>
+                <p>Decision Confidence</p>
+
+                <div class="factor">✓ Weather Intelligence</div>
+                <div class="factor">✓ Traffic Signals</div>
+                <div class="factor">✓ Complaint Patterns</div>
+                <div class="factor">✓ Resource Availability</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-lg-7">
+            <div class="panel map-panel">
+                <div class="panel-title">
+                    <h3>🗺️ LIVE CITY EMERGENCY MAP</h3>
+                    <span class="legend">
+                        <span class="red"></span> High
+                        <span class="orange"></span> Medium
+                        <span class="green"></span> Low
+                    </span>
+                </div>
+
+                <div id="map"></div>
+                <p class="hint">Click anywhere on the map to analyze that location.</p>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="panel">
+                <h3>🚨 EMERGENCY AI DECISION</h3>
+
+                <select id="areaSelect" class="form-select mb-3">
+                    <option>Electronic City</option>
+                    <option>Silk Board</option>
+                    <option>Majestic</option>
+                    <option>Whitefield</option>
+                    <option>BTM Layout</option>
+                    <option>Hebbal</option>
+                    <option>KR Puram</option>
+                    <option>Yelahanka</option>
+                </select>
+
+                <button onclick="getDecision()" class="btn primary-btn w-100 mb-2">
+                    Analyze Selected Area
+                </button>
+
+                <button onclick="startLiveMode()" class="btn secondary-btn w-100 mb-2">
+                    Start Real-Time City Monitoring
+                </button>
+
+                <div id="decisionResult" class="decision-box mt-3">
+                    Select an area or click on the map.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-4 mt-2">
+
+        <div class="col-lg-6">
+            <div class="panel">
+                <h3>🤖 LIVE AI AGENT CONVERSATION</h3>
+                <div id="agents" class="terminal"></div>
+            </div>
+
+            <div class="panel mt-4">
+                <h3>🧠 AGENT REASONING TIMELINE</h3>
+                <div id="timeline" class="terminal">
+                    <p>09:00 Monitoring Agent Activated</p>
+                    <p>09:01 Prediction Agent Processing</p>
+                    <p>09:02 Resource Optimization Started</p>
+                    <p>09:03 Supervisor Approval Requested</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="panel">
+                <h3>🧠 EXPLAINABLE AI DECISION ENGINE</h3>
+                <div id="explanation" class="ai-box">
+                    Waiting for emergency analysis...
+                </div>
+            </div>
+
+            <div class="panel mt-4">
+                <h3>✅ HUMAN-IN-THE-LOOP APPROVAL</h3>
+                <button class="btn approve-btn w-100" onclick="approveAction()">
+                    Approve Emergency Action
+                </button>
+                <div id="approval" class="mt-3 terminal"></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+area,lat,lon,traffic_level,rainfall_mm,water_level_cm,complaints,hospital_beds,ambulances_available,population_density,emergency_score
+Electronic City,12.8456,77.6603,85,72,68,120,18,4,9200,92
+Silk Board,12.9177,77.6238,90,45,40,95,12,3,11000,86
+Majestic,12.9767,77.5713,78,30,35,70,25,6,15000,74
+Whitefield,12.9698,77.7500,65,20,25,45,30,8,8000,58
+BTM Layout,12.9166,77.6101,82,60,55,88,15,3,9700,84
+Hebbal,13.0358,77.5970,70,50,48,62,20,5,7600,69
+KR Puram,13.0077,77.6957,88,68,65,110,10,2,10500,90
+Yelahanka,13.1007,77.5963,55,15,20,30,35,7,6200,45
